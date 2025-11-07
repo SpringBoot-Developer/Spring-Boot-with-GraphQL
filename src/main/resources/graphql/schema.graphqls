@@ -1,0 +1,46 @@
+type User {
+    userId: ID!
+    name: String
+    phone: String
+    email: String
+    password: String
+    orders: [Order]
+}
+
+type Order {
+    orderId: ID!
+    detail: String
+    address: String
+    price: Int
+    user: User
+}
+
+type Query {
+    getUsers: [User]
+    getUser(userId: ID!): User
+
+    getOrders: [Order]
+    getOrder(orderId: ID!): Order
+}
+
+input CreateUserInput {
+    name: String
+    phone: String
+    email: String
+    password: String
+}
+
+input CreateOrderInput {
+    detail: String
+    address: String
+    price: Int
+    userId: Int!
+}
+
+type Mutation {
+    createUser(input: CreateUserInput!): User
+    deleteUser(userId: ID!): Boolean
+
+    createOrder(input: CreateOrderInput!): Order
+    deleteOrder(orderId: ID!): Boolean
+}
